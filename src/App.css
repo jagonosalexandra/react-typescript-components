@@ -13,3 +13,36 @@
   background-color: #fff;
   box-shadow: 5px 5px 5px hsl(0, 0%, 70%);
 }
+
+.badge-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75em;
+  margin: 2.5em 0;
+}
+
+.badge {
+  padding: 1.25rem 2.75rem;
+  border: 1px solid #000;
+  border-radius: 2.5rem;
+  font-size: 1.75em;
+  font-weight: bold;
+  background-color: #8d99ae;
+  color: #2b2d42;
+}
+
+.badge-success {
+  background-color: #87c38f;
+  color: #226f54;
+}
+
+.badge-warning {
+  background-color: #ffda3d;
+  color: #c36f09;
+}
+
+.badge-error {
+  background-color: #f08080;
+  color: #780000;
+}
