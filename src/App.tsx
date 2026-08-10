@@ -4,6 +4,7 @@ import Badge from "./components/Badge";
 import Button from "./components/Button";
 import Card from "./components/Card";
 import Input from "./components/Input";
+import Modal from "./components/Modal";
 
 function App() {
   const handleClick = () => {
@@ -12,6 +13,8 @@ function App() {
 
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   return (
     <div>
@@ -67,6 +70,14 @@ function App() {
           placeholder="Enter password"
         />
       </div>
+
+      <button className="modal-open-btn" onClick={() => setIsModalOpen(true)}>
+        Open Modal
+      </button>
+
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+        <p>This is a modal</p>
+      </Modal>
     </div>
   );
 }
