@@ -1,12 +1,17 @@
+import { useState } from "react";
 import "./App.css";
 import Badge from "./components/Badge";
 import Button from "./components/Button";
 import Card from "./components/Card";
+import Input from "./components/Input";
 
 function App() {
   const handleClick = () => {
     alert("Button clicked!");
   };
+
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
 
   return (
     <div>
@@ -51,6 +56,22 @@ function App() {
         <Badge text="Success" variant="success" />
         <Badge text="Warning" variant="warning" />
         <Badge text="Error" variant="error" />
+      </div>
+
+      <div className="form-container">
+        <Input
+          type="email"
+          value={email}
+          onChange={setEmail}
+          placeholder="Enter email"
+        />
+
+        <Input
+          type="password"
+          value={password}
+          onChange={setPassword}
+          placeholder="Enter password"
+        />
       </div>
     </div>
   );
