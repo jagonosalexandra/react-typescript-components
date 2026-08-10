@@ -1,5 +1,6 @@
 import "./App.css";
 import Button from "./components/Button";
+import Card from "./components/Card";
 
 function App() {
   const handleClick = () => {
@@ -15,6 +16,34 @@ function App() {
         onClick={handleClick}
         disabled
       />
+
+      <div className="cards-container">
+        <Card
+          title="This is Card 1"
+          children={
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
+              interdum elit sit amet magna euismod, eget convallis dolor porta.
+              Phasellus vehicula leo quam, non molestie ante tincidunt vel.
+              Donec sagittis.
+            </p>
+          }
+        />
+
+        <Card
+          title="This is Card 2"
+          children={
+            <ul>
+              <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+              <li>Nunc efficitur ante non nisl eleifend laoreet.</li>
+              <li>
+                Integer faucibus nulla eget massa ultrices, id efficitur neque
+                vehicula.
+              </li>
+            </ul>
+          }
+        />
+      </div>
     </div>
   );
 }
