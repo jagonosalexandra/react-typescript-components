@@ -46,3 +46,24 @@
   background-color: #f08080;
   color: #780000;
 }
+
+.form-container {
+  width: 50%;
+  margin: 1.25em auto;
+  padding: 2.25rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #3590f3;
+  border-radius: 1.25rem;
+}
+
+.input {
+  width: 80%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 1.25rem;
+  border: 1px solid #62bfed;
+  outline: none;
+}
