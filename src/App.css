@@ -67,3 +67,39 @@
   border: 1px solid #62bfed;
   outline: none;
 }
+
+.modal {
+  max-width: 20rem;
+  padding: 2rem;
+  border: none;
+  border-radius: 1.25rem;
+  background-color: #ede0d4;
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.modal::backdrop {
+  background: hsl(0 0% 0% / 50%);
+}
+
+.modal-open-btn,
+.modal-close-btn {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 1.25rem;
+  font-size: 1.15rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.modal-open-btn {
+  background-color: #718355;
+}
+
+.modal-close-btn {
+  background-color: #d9ae94;
+}
