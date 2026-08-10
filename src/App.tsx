@@ -24,31 +24,25 @@ function App() {
       />
 
       <div className="cards-container">
-        <Card
-          title="This is Card 1"
-          children={
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
-              interdum elit sit amet magna euismod, eget convallis dolor porta.
-              Phasellus vehicula leo quam, non molestie ante tincidunt vel.
-              Donec sagittis.
-            </p>
-          }
-        />
+        <Card title="This is Card 1">
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
+            interdum elit sit amet magna euismod, eget convallis dolor porta.
+            Phasellus vehicula leo quam, non molestie ante tincidunt vel. Donec
+            sagittis.
+          </p>
+        </Card>
 
-        <Card
-          title="This is Card 2"
-          children={
-            <ul>
-              <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-              <li>Nunc efficitur ante non nisl eleifend laoreet.</li>
-              <li>
-                Integer faucibus nulla eget massa ultrices, id efficitur neque
-                vehicula.
-              </li>
-            </ul>
-          }
-        />
+        <Card title="This is Card 2">
+          <ul>
+            <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+            <li>Nunc efficitur ante non nisl eleifend laoreet.</li>
+            <li>
+              Integer faucibus nulla eget massa ultrices, id efficitur neque
+              vehicula.
+            </li>
+          </ul>
+        </Card>
       </div>
 
       <div className="badge-container">
