@@ -1,4 +1,5 @@
 import "./App.css";
+import Badge from "./components/Badge";
 import Button from "./components/Button";
 import Card from "./components/Card";
 
@@ -43,6 +44,13 @@ function App() {
             </ul>
           }
         />
+      </div>
+
+      <div className="badge-container">
+        <Badge text="Badge" />
+        <Badge text="Success" variant="success" />
+        <Badge text="Warning" variant="warning" />
+        <Badge text="Error" variant="error" />
       </div>
     </div>
   );
