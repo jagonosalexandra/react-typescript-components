@@ -1,75 +1,67 @@
-# React + TypeScript + Vite
+# React TypeScript Components
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A collection of small, reusable components built with React JS and TypeScript, focused on practicing prop typing patterns and a couple of React hooks.
 
-Currently, two official plugins are available:
+It specifically covers the following concept:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Typing props with `interface`** — the core pattern used across every component (e.g. `interface ButtonProps { label: string; onClick: () => void; disabled?: boolean; }`)
+- **Optional props with default values** — `Badge`'s `variant` prop falls back to a default if not provided
+- **Union types constraining prop values** — `Badge`'s `variant?: "success" | "warning" | "error"` restricts the prop to a specific, defined set of strings, rather than accepting any string
+- **Typing `children`** — `Card` and `Modal` both accept `children: React.ReactNode`, the broad type for anything React can render
+- **Typing event handlers** — `Input` uses `React.ChangeEvent<HTMLInputElement>` to type its `onChange` handler
+- **`useRef` + `useEffect`** — `Modal` uses `useRef<HTMLDialogElement>` to get a direct reference to the `<dialog>` element, and `useEffect` to imperatively call `.showModal()` / `.close()` in response to an `isOpen` prop change
 
-## React Compiler
+## Components
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Button
 
-## Expanding the ESLint configuration
+Typed with a required `label` and `onClick`, plus an optional `disabled` prop.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+<img src="src/assets/button-screenshot.png" alt="button component screenshot" width="500">
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 2. Card
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Accepts a `title` and `children`.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+<img src="src/assets/card-screenshot.png" alt="card component screenshot" width="500">
 
-```
+### 3. Input
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+A controlled input component where `value` and `onChange` are passed in from a parent's state, keeping this component itself stateless.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+<img src="src/assets/input-screenshot.png" alt="input component screenshot" width="500">
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 4. Badge
+
+Demonstrates an optional prop with a default value, and a union type restricting `variant` to three specific strings (`"success" | "warning" | "error"`) rather than any arbitrary string.
+
+<img src="src/assets/badge-screenshot.png" alt="badge component screenshot" width="1000">
+
+### 5. Modal
+
+Uses `useRef` to get a direct handle on the `<dialog>` element, and `useEffect` to call its imperative `.showModal()`/`.close()` methods in response to prop changes.
+
+<img src="src/assets/modal-screenshot.png" alt="modal component screenshot" width="300">
+
+## Tech / Tools
+
+- React.js + TypeScript
+- Vite
+- Node JS
+- CSS
+
+## Setup
 
 ```
+git clone git@github.com:jagonosalexandra/react-typescript-components.git
+cd react-typescript-components
+npm install
+```
+
+## Usage
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in your terminal in your browser.
